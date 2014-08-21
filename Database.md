@@ -16,7 +16,7 @@ Database represent an RDBMS
 * ready
 * disconnect
 
-### #connect([callback]) -> Promise
+###<a name="head1234"></a>\#connect([callback]) -> Promise 
 
 Attempts to connect to the database, using the connection properties specified at construction time.
 
