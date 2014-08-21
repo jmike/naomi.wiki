@@ -16,7 +16,7 @@ Database represent an RDBMS
 * ready
 * disconnect
 
-###<a name="head1234"></a>\#connect([callback]) -> Promise 
+### #connect([callback]) -> Promise 
 
 Attempts to connect to the database, using the connection properties specified at construction time.
 
@@ -28,7 +28,7 @@ db.connect().then(function () {
   console.error(err);
 });
 ```
-##### Example #2 (using optional callback)
+##### Example #2 (using optional callback function)
 ```
 db.connect(function (err) {
   if (err) {
