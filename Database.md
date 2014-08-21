@@ -22,7 +22,7 @@ Database represent an RDBMS
 
 Attempts to connect to the database, using the connection properties specified at construction time.
 
-##### Example
+##### Example #1: using promises
 ```
 db.connect().then(function () {
   // connection established
@@ -30,7 +30,7 @@ db.connect().then(function () {
   console.error(err);
 });
 ```
-##### Example #2 (using optional callback function)
+##### Example #2: using callback functions
 ```
 db.connect(function (err) {
   if (err) {
@@ -66,8 +66,17 @@ Runs the given SQL query to the database. Returns a promise resolving to the que
 
 ##### Example
 ```
-db.query('SELECT * FROM accounts WHERE id = ?', [1]).then(function (records) {
-  // do something with records
+var sql = 'SELECT * FROM accounts WHERE id = ? OR age > ?;',
+  params = [1, 18];
+
+db.query(sql, params).then(function (records) {
+  if (records.length === 0) {
+    // query returned no results
+  } else {
+    records.forEach(function (r) {
+      console.log(r); // object
+    });
+  }
 }).catch(function (err) {
   console.error(err);
 });
