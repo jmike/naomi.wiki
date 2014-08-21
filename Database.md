@@ -8,7 +8,7 @@ Database represent an RDBMS
 * [query(sql, [params], [options], [callback])](#querysql-params-options-callback---promise)
 * [hasTable(tableName)](#hastabletablename---boolean)
 * [getTableMeta(tableName)](#gettablemetatablename---object--null)
-* extend(tableName, customProperties)
+* extend(tableName, [customProperties])
 
 ##### Events
 
@@ -23,7 +23,8 @@ Database represent an RDBMS
 Attempts to connect to the database, using the connection properties specified at construction time.
 
 ##### Example
-```
+
+```javascript
 db.connect().then(function () {
   // connection established
 }).catch(function (err) {
@@ -39,7 +40,8 @@ Gracefully closes any open connection(s) to the database.
 _Please note: the database will become practically useless after calling this method._
 
 ##### Example
-```
+
+```javascript
 db.disconnect().then(function () {
   // connection closed
 }).catch(function (err) {
@@ -61,7 +63,8 @@ Runs the given SQL query to the database. Returns a promise resolving to the que
 4. callback - {function} **optional** callback function, e.g. function(err, records) {}.
 
 ##### Example
-```
+
+```javascript
 var sql = 'SELECT * FROM accounts WHERE id = ? OR age > ?;',
   params = [1, 18];
 
@@ -90,7 +93,8 @@ _Please note: this method will always return false until the database is ready._
 1. tableName - {String} the name of the table.
 
 ##### Example
-```
+
+```javascript
 if (db.hasTable('accounts')) {
  // table accounts found in database
 }
@@ -108,6 +112,34 @@ _Please note: this method will always return null until the database is ready._
 1. tableName - {String} the name of the table.
 
 ##### Example
-```
+
+```javascript
 var meta = db.getTableMeta('accounts');
+```
+
+***
+
+### #extend(tableName, [customProperties]) -> [Table](https://github.com/jmike/naomi/wiki/Table)
+
+Returns a new [Table](https://github.com/jmike/naomi/wiki/Table), extended with the given properties and methods.
+_Please note: this function will not create a new table on database - it will merely reference an existing one._
+
+##### Parameters
+
+1. name - {String} the name of the table in database.
+2. customProperties - {Object} **optional** custom properties and methods.
+
+##### Example
+
+```javascript
+var accounts = db.extend('accounts', {
+
+  getAccountProducts: function (accountId) {
+    var sql = 'SELECT * FROM accounts LEFT OUTER JOIN products ON product.account_id = accounts.id AND accounts.id = ?',
+      params = [accountId];
+
+    return this.query(sql, params);
+  }
+
+});
 ```
