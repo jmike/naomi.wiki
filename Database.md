@@ -2,7 +2,7 @@ Database represent an RDBMS
 
 ##### Methods
 
-* constructor(options)
+* constructor(config)
 * [connect([callback])](#connectcallback---promise)
 * [disconnect([callback])](#disconnectcallback---promise)
 * [query(sql, [params], [options], [callback])](#querysql-params-options-callback---promise)
@@ -17,6 +17,12 @@ Database represent an RDBMS
 * disconnect
 
 ***
+
+## Methods
+
+### #constructor(config) -> Database
+
+Please use [Naomi#create](https://github.com/jmike/naomi/wiki/Naomi) to construct a new Database.
 
 ### #connect([callback]) -> Promise 
 
