@@ -22,23 +22,12 @@ Database represent an RDBMS
 
 Attempts to connect to the database, using the connection properties specified at construction time.
 
-##### Example #1: using promises
+##### Example
 ```
 db.connect().then(function () {
   // connection established
 }).catch(function (err) {
   console.error(err);
-});
-```
-##### Example #2: using callback functions
-```
-db.connect(function (err) {
-  if (err) {
-    console.error(err);
-    return;
-  }
-
-  // connection established
 });
 ```
 
@@ -91,14 +80,32 @@ db.query(sql, params).then(function (records) {
 
 ***
 
-### #hasTable(tableName)
+### #hasTable(tableName) -> boolean
 
 Indicates whether the designated table exists in database.
 _Please note: this method will always return false until the database is ready._
+
+##### Parameters
+
+1. tableName - {String} the name of the table.
 
 ##### Example
 ```
 if (db.hasTable('accounts')) {
  // table accounts found in database
 }
+```
+
+### #getTableMeta(tableName) -> object | null
+
+Returns the designated table's metadata.
+_Please note: this method will always return null until the database is ready._
+
+##### Parameters
+
+1. tableName - {String} the name of the table.
+
+##### Example
+```
+var meta = db.getTableMeta('accounts');
 ```
