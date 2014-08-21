@@ -4,7 +4,7 @@ Database represent an RDBMS
 
 * constructor(options)
 * [connect([callback])](#connectcallback---promise)
-* disconnect([callback])
+* [disconnect([callback])](#disconnectcallback---promise)
 * query(sql, [params], [options], [callback])
 * hasTable(tableName)
 * getTableMeta(tableName)
@@ -15,6 +15,8 @@ Database represent an RDBMS
 * connect
 * ready
 * disconnect
+
+***
 
 ### #connect([callback]) -> Promise 
 
@@ -39,7 +41,9 @@ db.connect(function (err) {
   // connection established
 });
 ```
+
 ***
+
 ### #disconnect([callback]) -> Promise
 
 Gracefully closes any open connection(s) to the database.
@@ -55,3 +59,16 @@ db.disconnect().then(function () {
 ```
 
 ***
+
+### #query(sql, [params], [options], [callback]) -> Promise
+
+Runs the given SQL query to the database. Returns a promise resolving to the query results.
+
+##### Example
+```
+db.query('SELECT * FROM accounts WHERE id = ?', [1]).then(function (records) {
+  // do something with records
+}).catch(function (err) {
+  console.error(err);
+});
+```
