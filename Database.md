@@ -7,7 +7,7 @@ Database represent an RDBMS
 * [disconnect([callback])](#disconnectcallback---promise)
 * [query(sql, [params], [options], [callback])](#querysql-params-options-callback---promise)
 * [hasTable(tableName)](#hastabletablename---boolean)
-* getTableMeta(tableName)
+* [getTableMeta(tableName)](#gettablemetatablename---object--null)
 * extend(tableName, customProperties)
 
 ##### Events
