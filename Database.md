@@ -39,3 +39,19 @@ db.connect(function (err) {
   // connection established
 });
 ```
+***
+### #disconnect([callback]) -> Promise
+
+Gracefully closes any open connection(s) to the database.
+_Please note: the database will become practically useless after calling this method._
+
+##### Example
+```
+db.disconnect().then(function () {
+  // connection closed
+}).catch(function (err) {
+  console.error(err);
+});
+```
+
+***
