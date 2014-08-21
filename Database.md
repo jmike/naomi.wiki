@@ -56,9 +56,9 @@ Runs the given SQL query to the database. Returns a promise resolving to the que
 ##### Parameters
 
 1. sql - {string} a parameterized SQL statement.
-2. params - {Array} an optional array of parameter values.
-3. options - {object} optional query options.
-4. callback - {function} an optional callback function, e.g. function(err, records) {}.
+2. params - {Array} **optional** array of parameter values.
+3. options - {object} **optional** query options.
+4. callback - {function} **optional** callback function, e.g. function(err, records) {}.
 
 ##### Example
 ```
@@ -95,6 +95,8 @@ if (db.hasTable('accounts')) {
  // table accounts found in database
 }
 ```
+
+***
 
 ### #getTableMeta(tableName) -> object | null
 
