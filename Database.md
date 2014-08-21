@@ -2,7 +2,7 @@ Database represent an RDBMS
 
 ##### Methods
 
-* constructor(config)
+* [constructor(config)](#constructorconfig---database)
 * [connect([callback])](#connectcallback---promise)
 * [disconnect([callback])](#disconnectcallback---promise)
 * [query(sql, [params], [options], [callback])](#querysql-params-options-callback---promise)
@@ -149,3 +149,8 @@ var accounts = db.extend('accounts', {
 
 });
 ```
+
+***
+
+## Events
+
