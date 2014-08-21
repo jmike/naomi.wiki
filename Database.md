@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ [[API Reference]] ▸ **Database**
+
 A detailed description of the Database class, part of the Naomi ORM.
 
 ##### Methods
