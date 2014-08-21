@@ -1,4 +1,4 @@
-Database is the main 
+A detailed description of the Database class, part of the Naomi ORM.
 
 ##### Methods
 
