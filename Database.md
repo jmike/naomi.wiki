@@ -1,4 +1,4 @@
-Database represent an RDBMS
+Database is the main 
 
 ##### Methods
 
@@ -144,3 +144,8 @@ var accounts = db.extend('accounts', {
 
 ## Events
 
+### @connect
+
+### @ready
+
+### @disconnect
