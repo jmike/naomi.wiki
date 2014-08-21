@@ -47,7 +47,6 @@ db.connect(function (err) {
 ### #disconnect([callback]) -> Promise
 
 Gracefully closes any open connection(s) to the database.
-
 _Please note: the database will become practically useless after calling this method._
 
 ##### Example
@@ -88,5 +87,11 @@ db.query(sql, params).then(function (records) {
 ### #hasTable(tableName)
 
 Indicates whether the designated table exists in database.
-
 _Please note: this method will always return false until the database is ready._
+
+##### Example
+```
+if (db.hasTable('accounts')) {
+ // table accounts found in database
+}
+```
