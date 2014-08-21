@@ -38,8 +38,6 @@ db.connect().then(function () {
 });
 ```
 
-***
-
 ### #disconnect([callback]) -> Promise
 
 Gracefully closes any open connection(s) to the database.
@@ -54,8 +52,6 @@ db.disconnect().then(function () {
   console.error(err);
 });
 ```
-
-***
 
 ### #query(sql, [params], [options], [callback]) -> Promise
 
@@ -87,8 +83,6 @@ db.query(sql, params).then(function (records) {
 });
 ```
 
-***
-
 ### #hasTable(tableName) -> boolean
 
 Indicates whether the designated table exists in database.
@@ -106,8 +100,6 @@ if (db.hasTable('accounts')) {
 }
 ```
 
-***
-
 ### #getTableMeta(tableName) -> object | null
 
 Returns the designated table's metadata.
@@ -122,8 +114,6 @@ _Please note: this method will always return null until the database is ready._
 ```javascript
 var meta = db.getTableMeta('accounts');
 ```
-
-***
 
 ### #extend(tableName, [customProperties]) -> [Table](https://github.com/jmike/naomi/wiki/Table)
 
