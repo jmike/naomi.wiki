@@ -15,3 +15,27 @@ Database represent an RDBMS
 * connect
 * ready
 * disconnect
+
+### #connect([callback]) -> Promise
+
+Attempts to connect to the database, using the connection properties specified at construction time.
+
+##### Example
+```
+db.connect().then(function () {
+  // connection established
+}).catch(function (err) {
+  console.error(err);
+});
+```
+##### Example #2 (using optional callback)
+```
+db.connect(function (err) {
+  if (err) {
+    console.error(err);
+    return;
+  }
+
+  // connection established
+});
+```
