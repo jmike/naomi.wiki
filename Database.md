@@ -3,7 +3,7 @@ Database represent an RDBMS
 ##### Methods
 
 * constructor(options)
-* connect([callback])
+* [connect([callback])](#connectcallback---promise)
 * disconnect([callback])
 * query(sql, [params], [options], [callback])
 * hasTable(tableName)
