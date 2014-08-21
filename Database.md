@@ -22,11 +22,12 @@ A detailed description of the Database class, part of the Naomi ORM.
 
 ### #constructor(config) -> Database
 
-Please use [Naomi#create](https://github.com/jmike/naomi/wiki/Naomi) to construct a new Database.
+Constructs a new Database instance.
+Please don't use this constructor directly, use [Naomi#create](https://github.com/jmike/naomi/wiki/Naomi) instead.
 
 ### #connect([callback]) -> Promise 
 
-Attempts to connect to the database, using the connection properties specified at construction time.
+Attempts to connect to the database server, using the connection properties specified at construction time.
 
 ##### Example
 
@@ -40,7 +41,7 @@ db.connect().then(function () {
 
 ### #disconnect([callback]) -> Promise
 
-Gracefully closes any open connection(s) to the database.
+Gracefully closes any open connection(s) to the database server.
 _Please note: the database will become practically useless after calling this method._
 
 ##### Example
