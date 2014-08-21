@@ -6,7 +6,7 @@ Database represent an RDBMS
 * [connect([callback])](#connectcallback---promise)
 * [disconnect([callback])](#disconnectcallback---promise)
 * [query(sql, [params], [options], [callback])](#querysql-params-options-callback---promise)
-* hasTable(tableName)
+* [hasTable(tableName)](#hastabletablename)
 * getTableMeta(tableName)
 * extend(tableName, customProperties)
 
@@ -63,6 +63,13 @@ db.disconnect().then(function () {
 ### #query(sql, [params], [options], [callback]) -> Promise
 
 Runs the given SQL query to the database. Returns a promise resolving to the query results.
+
+##### Parameters
+
+1. sql - {string} a parameterized SQL statement.
+2. params - {Array} an optional array of parameter values.
+3. options - {object} optional query options.
+4. callback - {function} an optional callback function, e.g. function(err, records) {}.
 
 ##### Example
 ```
