@@ -12,9 +12,9 @@ Database is the main
 
 ##### Events
 
-* connect
-* ready
-* disconnect
+* [connect](#connect)
+* [ready](#ready)
+* [disconnect](#disconnect)
 
 ***
 
