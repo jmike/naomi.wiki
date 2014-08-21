@@ -5,7 +5,7 @@ Database represent an RDBMS
 * constructor(options)
 * [connect([callback])](#connectcallback---promise)
 * [disconnect([callback])](#disconnectcallback---promise)
-* query(sql, [params], [options], [callback])
+* [query(sql, [params], [options], [callback])](#querysql-params-options-callback---promise)
 * hasTable(tableName)
 * getTableMeta(tableName)
 * extend(tableName, customProperties)
@@ -74,7 +74,7 @@ db.query(sql, params).then(function (records) {
     // query returned no results
   } else {
     records.forEach(function (r) {
-      console.log(r); // object
+      // do something with record
     });
   }
 }).catch(function (err) {
