@@ -2,8 +2,9 @@
 
 A detailed description of the Database class, part of the Naomi ORM.
 
-##### Methods
+## Table of Contents
 
+* Methods
 * [constructor(config)](#constructorconfig---database)
 * [connect([callback])](database#wiki-connect)
 * [disconnect([callback])](#disconnectcallback---promise)
