@@ -5,7 +5,7 @@ A detailed description of the Database class, part of the Naomi ORM.
 ##### Methods
 
 * [constructor(config)](#constructorconfig---database)
-* [connect([callback])](#connectcallback---promise)
+* [connect([callback])](database#wiki-connect)
 * [disconnect([callback])](#disconnectcallback---promise)
 * [query(sql, [params], [options], [callback])](#querysql-params-options-callback---promise)
 * [hasTable(tableName)](#hastabletablename---boolean)
@@ -27,7 +27,7 @@ A detailed description of the Database class, part of the Naomi ORM.
 Constructs a new Database instance.
 Please don't use this constructor directly, use [Naomi#create](https://github.com/jmike/naomi/wiki/Naomi) instead.
 
-### #connect([callback]) -> Promise 
+### <a name="connect" href="database#wiki-connect">#</a>connect([callback]) -> Promise 
 
 Attempts to connect to the database server, using the connection properties specified at construction time.
 
