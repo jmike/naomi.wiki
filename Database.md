@@ -13,9 +13,9 @@ A detailed description of the Database class, part of the Naomi ORM.
   * [getTableMeta(tableName)](#wiki-getTableMeta)
   * [extend(tableName, [customProperties])](#wiki-extend)
 * [Events](#wiki-events)
-  * [connect](#wiki-connect-event)
-  * [ready](#wiki-ready-event)
-  * [disconnect](#wiki-disconnect-event)
+  * [connect](#wiki-@connect)
+  * [ready](#wiki-@ready)
+  * [disconnect](#wiki-@disconnect)
 
 ## Methods
 
@@ -142,8 +142,8 @@ var accounts = db.extend('accounts', {
 
 ## Events
 
-#### <a name="connect-event href="#wiki-connect-event">@</a>connect
+#### <a name="@connect" href="#wiki-connect">@</a>connect
 
-#### <a name="ready-event href="#wiki-ready-event">@</a>ready
+#### <a name="@ready" href="#wiki-ready">@</a>ready
 
-#### <a name="disconnect-event href="#wiki-disconnect-event">@</a>disconnect
+#### <a name="@disconnect" href="#wiki-disconnect">@</a>disconnect
