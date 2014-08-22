@@ -13,13 +13,13 @@ A detailed description of the Database class, part of the Naomi ORM.
   * [getTableMeta(tableName)](#wiki-getTableMeta)
   * [extend(tableName, [customProperties])](#wiki-extend)
 * [Events](#wiki-events)
-  * [connect](#wiki-@connect)
-  * [ready](#wiki-@ready)
-  * [disconnect](#wiki-@disconnect)
+  * [connect](#wiki-connect-event)
+  * [ready](#wiki-ready-event)
+  * [disconnect](#wiki-disconnect-event)
 
 ## Methods
 
-### #constructor(config) -> Database
+#### <a name="constructor" href="#wiki-constructor">#</a>constructor(config) -> Database
 
 Constructs a new Database instance.
 Please don't use this constructor directly, use [Naomi#create](https://github.com/jmike/naomi/wiki/Naomi) instead.
@@ -142,8 +142,8 @@ var accounts = db.extend('accounts', {
 
 ## Events
 
-#### <a name="@connect" href="#wiki-@connect">@</a>connect
+#### <a name="connect-event" href="#wiki-connect-event">@</a>connect
 
-#### <a name="@ready" href="#wiki-@ready">@</a>ready
+#### <a name="ready-event" href="#wiki-ready-event">@</a>ready
 
-#### <a name="@disconnect" href="#wiki-@disconnect">@</a>disconnect
+#### <a name="disconnect-event" href="#wiki-disconnect-event">@</a>disconnect
