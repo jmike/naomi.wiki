@@ -142,8 +142,8 @@ var accounts = db.extend('accounts', {
 
 ## Events
 
-#### <a name="@connect" href="#wiki-connect">@</a>connect
+#### <a name="@connect" href="#wiki-@connect">@</a>connect
 
-#### <a name="@ready" href="#wiki-ready">@</a>ready
+#### <a name="@ready" href="#wiki-@ready">@</a>ready
 
-#### <a name="@disconnect" href="#wiki-disconnect">@</a>disconnect
+#### <a name="@disconnect" href="#wiki-@disconnect">@</a>disconnect
