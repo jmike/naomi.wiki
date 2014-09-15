@@ -38,7 +38,7 @@ var db = naomi.create('postgres', {
 });
 ```
 
-###### Note
+###### Notes
 
 Naomi automatically reads and assigns the following environmental variables to connection properties, depending on the database type.
 
