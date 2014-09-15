@@ -22,7 +22,7 @@ A detailed description of the Database class, part of the Naomi ORM.
 #### <a name="constructor" href="#wiki-constructor">#</a>constructor(config) -> Database
 
 Constructs a new Database instance.
-Please don't use this constructor directly, use [naomi#create](https://github.com/jmike/naomi/wiki/naomi/create) instead.
+Please don't use this constructor directly, use [naomi#create](https://github.com/jmike/naomi/wiki/naomi#create) instead.
 
 #### <a name="connect" href="#wiki-connect">#</a>connect([callback]) -> Promise 
 
