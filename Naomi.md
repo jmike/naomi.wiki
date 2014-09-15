@@ -36,15 +36,16 @@ var db = naomi.create('postgres', {
   password: 'password',
   database: 'testdb'
 });
+```
 
 ###### Note
 
 Naomi automatically reads and assigns the following environmental variables.
 
-Connection property | MySQL | Postgres
+Property | MySQL | Postgres
 :--- | :--- | :---
 host | MYSQL_HOST | POSTGRES_HOST
 port | MYSQL_PORT | POSTGRES_PORT
 user | MYSQL_USER | POSTGRES_USER
 password | MYSQL_PASSWORD | POSTGRES_PASSWORD
-database | MYSQL_DATABASE, POSTGRES_DATABASE
+database | MYSQL_DATABASE | POSTGRES_DATABASE
