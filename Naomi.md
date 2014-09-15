@@ -15,8 +15,8 @@ Creates and returns a new database of the designated type.
 
 ###### Parameters
 
-1. type - {string} the database type, i.e. "mysql", "postgres"..
-2. properties - {object} connection properties.
+1. type - {string} the Database type, i.e. "mysql", "postgres"..
+2. properties - {object} **optional** connection properties.
   * host {string} **optional** hostname of the database.
   * port {(string|number)} **optional** port number of the database.
   * user {string} **optional** user to access the database.
