@@ -17,14 +17,14 @@ Creates and returns a new Database of the designated type.
 
 1. type - {string} the Database type, i.e. "mysql", "postgres"..
 2. properties - {object} **optional** connection properties.
-  * host {string} **optional** hostname of the database.
-  * port {(string|number)} **optional** port number of the database.
-  * user {string} **optional** user to access the database.
-  * password {string} **optional** the password of the user.
-  * database {string} **optional** the name of the database.
-  * poolSize {number} **optional** number of unique connections to maintain in the pool - default: 10.
-  * poolIdleTimeout {number} **optional** max milliseconds a connection can go unused before it is removed from the pool and destroyed - default: 30000.
-  * reapIntervalMillis {number} **optional** frequency to check for idle clients within the client pool - default: 1000.
+  * host {string} hostname of the database server.
+  * port {(string|number)} port number of the database server.
+  * user {string} user to access the database.
+  * password {string} the password of the user.
+  * database {string} the name of the database.
+  * poolSize {number} number of unique connections to maintain in the pool - default: 10.
+  * poolIdleTimeout {number} max milliseconds a connection can go unused before it is removed from the pool and destroyed - default: 30000.
+  * reapIntervalMillis {number} frequency to check for idle clients within the client pool - default: 1000.
 
 ###### Example
 
@@ -36,3 +36,15 @@ var db = naomi.create('postgres', {
   password: 'password',
   database: 'testdb'
 });
+
+###### Note
+
+Naomi automatically reads and assigns the following environmental variables.
+
+Connection property | MySQL | Postgres
+:--- | :--- | :---
+host | MYSQL_HOST | POSTGRES_HOST
+port | MYSQL_PORT | POSTGRES_PORT
+user | MYSQL_USER | POSTGRES_USER
+password | MYSQL_PASSWORD | POSTGRES_PASSWORD
+database | MYSQL_DATABASE, POSTGRES_DATABASE
