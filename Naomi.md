@@ -42,7 +42,7 @@ var db = naomi.create('postgres', {
 
 Naomi automatically reads and assigns the following environmental variables to connection properties, depending on the database type.
 
-Property | MySQL | Postgres
+ | MySQL | Postgres
 :--- | :--- | :---
 host | MYSQL_HOST | POSTGRES_HOST
 port | MYSQL_PORT | POSTGRES_PORT
