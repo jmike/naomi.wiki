@@ -11,7 +11,7 @@ A detailed description of the naomi module.
 
 #### <a name="create" href="#wiki-create">#</a>create(type, properties) -> [Database](https://github.com/jmike/naomi/wiki/Database)
 
-Creates and returns a new database of the designated type.
+Creates and returns a new Database of the designated type.
 
 ###### Parameters
 
