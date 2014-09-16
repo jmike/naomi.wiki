@@ -9,6 +9,7 @@ A detailed description of the Table class, part of the Naomi relational database
   * [isPrimaryKey(*columns)](#wiki-isPrimaryKey)
   * [isUniqueKey(*columns)](#wiki-isUniqueKey)
   * [isIndexKey(*columns)](#wiki-isIndexKey)
+  * [get(selector, [options], [callback])](#wiki-get)
 
 ## Methods
 
@@ -102,3 +103,42 @@ if (table.isIndexKey('firstname', 'lastname')) {
 
 * This method will always return false until the table's database is ready.
 * Index keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params.
+
+#### <a name="get" href="#wiki-get">#</a>get(selector, [options], [callback]) -> promise
+
+Retrieves the designated record(s) from table. Returns a promise resolving to an array of records.
+
+###### Parameters
+
+Name | Type | Description
+:--- | :--- | :---
+selector | boolean, number, string, Date, object, Array, null | selector to match records in table
+options | object | query options (optional)
+options.order | string, object, Array | an order expression to sort returned records
+options.limit | string, number | max number of records to return from table - must be a positive integer, i.e. limit > 0
+options.offset | string, number | number of records to skip from table - must be a non-negative integer, i.e. offset >= 0
+callback | function | e.g. function (err, records) {}; (optional)
+
+###### Query options
+
+Name | Type | Description
+:--- | :--- | :---
+order | string, object, Array | an order expression to sort returned records
+limit | string, number | max number of records to return from table - must be a positive integer, i.e. limit > 0
+offset | string, number | number of records to skip from table - must be a non-negative integer, i.e. offset >= 0
+
+###### Example
+
+```javascript
+table.get({
+  age: 30
+}, {
+  order: {lastname: 'desc'},
+  limit: 5,
+  offset: 2
+}).then(function (records) {
+  if (records.length !== 0) {
+    // do something with records
+  }
+});
+```
