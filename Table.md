@@ -10,6 +10,7 @@ A detailed description of the Table class, part of the Naomi relational database
   * [isUniqueKey(*columns)](#wiki-isUniqueKey)
   * [isIndexKey(*columns)](#wiki-isIndexKey)
   * [get(selector, [options], [callback])](#wiki-get)
+  * [count(selector, [options], [callback])](#wiki-count)
 
 ## Methods
 
