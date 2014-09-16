@@ -6,6 +6,9 @@ A detailed description of the Table class, part of the Naomi relational database
 
 * [Methods](#wiki-methods)
   * [hasColumn(column)](#wiki-hasColumn)
+  * [isPrimaryKey(*columns)](#wiki-isPrimaryKey)
+  * [isUniqueKey(*columns)](#wiki-isUniqueKey)
+  * [isIndexKey(*columns)](#wiki-isIndexKey)
 
 ## Methods
 
