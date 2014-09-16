@@ -39,7 +39,7 @@ Indicates whether the specified column(s) represent a primary key in table.
 
 Name | Type | Description
 :--- | :--- | :---
-columns | ...string | the name of the column(s)
+columns | ...string | the name(s) of column(s)
 
 ###### Example
 
@@ -48,3 +48,54 @@ if (table.isPrimaryKey('employee_id', 'company_id')) {
   console.log('Table has a compound primary key, consisting of employee_id + company_id');
 }
 ```
+
+###### Notes
+
+* This method will always return false until the table's database is ready.
+* Primary keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params in this function.
+
+#### <a name="isUniqueKey" href="#wiki-isUniqueKey">#</a>isUniqueKey(*columns) -> boolean
+
+Indicates whether the specified column(s) represent a unique key in table.
+
+###### Parameters
+
+Name | Type | Description
+:--- | :--- | :---
+columns | ...string | the name(s) of column(s)
+
+###### Example
+
+```javascript
+if (table.isUniqueKey('uuid')) {
+  console.log('Column "uuid" is unique key in table');
+}
+```
+
+###### Notes
+
+* This method will always return false until the table's database is ready.
+* Unique keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params.
+
+#### <a name="isIndexKey" href="#wiki-isIndexKey">#</a>isIndexKey(*columns) -> boolean
+
+Indicates whether the specified column(s) represent a index key in table.
+
+###### Parameters
+
+Name | Type | Description
+:--- | :--- | :---
+columns | ...string | the name(s) of column(s)
+
+###### Example
+
+```javascript
+if (table.isIndexKey('firstname', 'lastname')) {
+  console.log('You may user firstname + lastname to retrieve records efficiently');
+}
+```
+
+###### Notes
+
+* This method will always return false until the table's database is ready.
+* Index keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params.
