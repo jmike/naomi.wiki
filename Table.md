@@ -130,9 +130,7 @@ offset | string, number | number of records to skip from table - must be a non-n
 ###### Example
 
 ```javascript
-table.get({
-  age: 30
-}, {
+table.get({age: 30}, {
   order: {lastname: 'desc'},
   limit: 5,
   offset: 2
