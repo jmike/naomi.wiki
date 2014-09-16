@@ -139,3 +139,32 @@ table.get({age: 30}, {
   console.error(err);
 });
 ```
+
+#### <a name="count" href="#wiki-count">#</a>count(selector, [options], [callback]) -> promise
+
+Counts the designated records in table. Returns a promise resolving to the count of records.
+
+###### Parameters
+
+Name | Type | Description
+:--- | :--- | :---
+selector | boolean, number, string, Date, object, Array, null | selector to match records in table
+options | object | query options (optional)
+callback | function | e.g. function (err, records) {}; (optional)
+
+###### Query options
+
+Name | Type | Description
+:--- | :--- | :---
+limit | string, number | max number of records to return from table - must be a positive integer, i.e. limit > 0
+offset | string, number | number of records to skip from table - must be a non-negative integer, i.e. offset >= 0
+
+###### Example
+
+```javascript
+table.count({age: 30}).then(function (n) {
+  console.log(n + ' records found');
+}).catch(function (err) {
+  console.error(err);
+});
+```
