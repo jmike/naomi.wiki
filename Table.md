@@ -137,6 +137,10 @@ employees.set({
 });
 ```
 
+##### Notes
+
+* This method is both for inserting and updating records, similar to the HTTP PUT method.
+
 ### <a name="hasColumn" href="#wiki-hasColumn">#</a>hasColumn(column) -> boolean
 
 Indicates whether the specified column exists in table.
