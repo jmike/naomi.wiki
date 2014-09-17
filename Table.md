@@ -8,8 +8,8 @@ A detailed description of the Table class, part of the Naomi relational database
   * [get(selector, [options], [callback])](#wiki-get)
   * [count(selector, [options], [callback])](#wiki-count)
   * [del(selector, [options], [callback])](#wiki-del)
-  * [set(records, [callback])](#wiki-set)
   * [add(records, [callback])](#wiki-add)
+  * [set(records, [callback])](#wiki-set)
   * [hasColumn(column)](#wiki-hasColumn)
   * [isPrimaryKey(*columns)](#wiki-isPrimaryKey)
   * [isUniqueKey(*columns)](#wiki-isUniqueKey)
@@ -111,6 +111,35 @@ employees.del({id: 1}).then(function () {
 });
 ```
 
+### <a name="add" href="#wiki-add">#</a>add(records, [callback]) -> promise
+
+Creates the specified record(s) in table. Returns a promise with the primary key(s) of the created records.
+
+##### Parameters
+
+Name | Type | Description
+:--- | :--- | :---
+records | object, Array | the records to create
+callback | function | a callback function (optional)
+
+##### Example
+
+```javascript
+employees.add({
+  firstname: 'Donnie',
+  lastname: 'Azoff',
+  age: 36
+}).then(function (pk) {
+  // do something with primary key
+}).catch(function (err) {
+  console.error(err);
+});
+```
+
+##### Notes
+
+* This method is for inserting records to table, similar to the HTTP POST method.
+
 ### <a name="set" href="#wiki-set">#</a>set(records, [callback]) -> promise
 
 Creates or updates (if already exists) the specified record(s) in table. Returns a promise with the primary key(s) of the created/updated records.
@@ -139,7 +168,7 @@ employees.set({
 
 ##### Notes
 
-* This method is both for inserting and updating records, similar to the HTTP PUT method.
+* This method is both for inserting and updating records in table, similar to the HTTP PUT method.
 
 ### <a name="hasColumn" href="#wiki-hasColumn">#</a>hasColumn(column) -> boolean
 
