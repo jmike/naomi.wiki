@@ -24,6 +24,23 @@ Call the Database#extend() method of an **existing** database instance, e.g.
 var employees = db.extend('employees');
 ```
 
+You may also add custom methods to the table, which is useful for complex queries.
+
+```javascript
+var employees = db.extend('employees', {
+
+  countEmployeesWithLastname: function (lastname) {
+    var sql = 'SELECT COUNT(*) AS "count" FROM employees WHERE lastname = ?;',
+      params = [lastname];
+
+    return db.query(sql, params).then(function (records) {
+      return records[0].count;
+    });
+  }
+
+});
+```
+
 Please note: this method will not create a new table on database - it will merely reference an existing one.
 
 ## Methods
