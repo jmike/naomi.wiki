@@ -24,9 +24,9 @@ Name | Type | Description
 :--- | :--- | :---
 selector | boolean, number, string, Date, object, Array, null | selector to match records in table
 options | object | query options (optional)
-callback | function | e.g. function (err, records) {}; (optional)
+callback | function | a callback function (optional)
 
-##### Query options
+###### Available query options
 
 Name | Type | Description
 :--- | :--- | :---
@@ -60,9 +60,9 @@ Name | Type | Description
 :--- | :--- | :---
 selector | boolean, number, string, Date, object, Array, null | selector to match records in table
 options | object | query options (optional)
-callback | function | e.g. function (err, records) {}; (optional)
+callback | function | a callback function (optional)
 
-##### Query options
+###### Available query options
 
 Name | Type | Description
 :--- | :--- | :---
@@ -74,6 +74,35 @@ offset | string, number | number of records to skip from table - must be a non-n
 ```javascript
 table.count({age: 30}).then(function (n) {
   console.log(n + ' records found');
+}).catch(function (err) {
+  console.error(err);
+});
+```
+
+### <a name="del" href="#wiki-del">#</a>del(selector, [options], [callback]) -> promise
+
+Deletes the designated records from table. Returns a promise.
+
+##### Parameters
+
+Name | Type | Description
+:--- | :--- | :---
+selector | boolean, number, string, Date, object, Array, null | selector to match records in table
+options | object | query options (optional)
+callback | function | a callback function (optional)
+
+###### Available query options
+
+Name | Type | Description
+:--- | :--- | :---
+order | string, object, Array | an order expression to sort returned records
+limit | string, number | max number of records to return from table - must be a positive integer, i.e. limit > 0
+
+##### Example
+
+```javascript
+table.del({id: 1}).then(function () {
+  console.log('Record with id 1 has been deleted');
 }).catch(function (err) {
   console.error(err);
 });
