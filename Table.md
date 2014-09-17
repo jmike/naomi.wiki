@@ -4,6 +4,7 @@ A detailed description of the Table class, part of the Naomi relational database
 
 ## Table of Contents
 
+* [Quick start](#wiki-quick-start)
 * [Methods](#wiki-methods)
   * [get(selector, [options], [callback])](#wiki-get)
   * [count(selector, [options], [callback])](#wiki-count)
@@ -14,6 +15,16 @@ A detailed description of the Table class, part of the Naomi relational database
   * [isPrimaryKey(*columns)](#wiki-isPrimaryKey)
   * [isUniqueKey(*columns)](#wiki-isUniqueKey)
   * [isIndexKey(*columns)](#wiki-isIndexKey)
+
+## Quick start
+
+Call the Database#extend() method of an **existing** database instance, e.g.
+
+```javascript
+var employees = db.extend('employees');
+```
+
+Please note: this method will not create a new table on database - it will merely reference an existing one.
 
 ## Methods
 
