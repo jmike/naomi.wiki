@@ -5,111 +5,20 @@ A detailed description of the Table class, part of the Naomi relational database
 ## Table of Contents
 
 * [Methods](#wiki-methods)
+  * [get(selector, [options], [callback])](#wiki-get)
+  * [count(selector, [options], [callback])](#wiki-count)
   * [hasColumn(column)](#wiki-hasColumn)
   * [isPrimaryKey(*columns)](#wiki-isPrimaryKey)
   * [isUniqueKey(*columns)](#wiki-isUniqueKey)
   * [isIndexKey(*columns)](#wiki-isIndexKey)
-  * [get(selector, [options], [callback])](#wiki-get)
-  * [count(selector, [options], [callback])](#wiki-count)
 
 ## Methods
 
-#### <a name="hasColumn" href="#wiki-hasColumn">#</a>hasColumn(column) -> boolean
-
-Indicates whether the specified column exists in table.
-
-###### Parameters
-
-Name | Type | Description
-:--- | :--- | :---
-column | string | the name of the column
-
-###### Example
-
-```javascript
-if (table.hasColumn('id')) {
-  console.log('Column "id" exists in table');
-}
-```
-
-###### Notes
-
-* This method will always return false until the table's database is ready.
-
-#### <a name="isPrimaryKey" href="#wiki-isPrimaryKey">#</a>isPrimaryKey(*columns) -> boolean
-
-Indicates whether the specified column(s) represent a primary key in table.
-
-###### Parameters
-
-Name | Type | Description
-:--- | :--- | :---
-columns | ...string | the name(s) of column(s)
-
-###### Example
-
-```javascript
-if (table.isPrimaryKey('employee_id', 'company_id')) {
-  console.log('Table has a compound primary key, consisting of employee_id + company_id');
-}
-```
-
-###### Notes
-
-* This method will always return false until the table's database is ready.
-* Primary keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params in this function.
-
-#### <a name="isUniqueKey" href="#wiki-isUniqueKey">#</a>isUniqueKey(*columns) -> boolean
-
-Indicates whether the specified column(s) represent a unique key in table.
-
-###### Parameters
-
-Name | Type | Description
-:--- | :--- | :---
-columns | ...string | the name(s) of column(s)
-
-###### Example
-
-```javascript
-if (table.isUniqueKey('uuid')) {
-  console.log('Column "uuid" is unique key in table');
-}
-```
-
-###### Notes
-
-* This method will always return false until the table's database is ready.
-* Unique keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params.
-
-#### <a name="isIndexKey" href="#wiki-isIndexKey">#</a>isIndexKey(*columns) -> boolean
-
-Indicates whether the specified column(s) represent a index key in table.
-
-###### Parameters
-
-Name | Type | Description
-:--- | :--- | :---
-columns | ...string | the name(s) of column(s)
-
-###### Example
-
-```javascript
-if (table.isIndexKey('firstname', 'lastname')) {
-  console.log('You may user firstname + lastname to retrieve records efficiently');
-}
-```
-
-###### Notes
-
-* This method will always return false until the table's database is ready.
-* Index keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params.
-
-#### <a name="get" href="#wiki-get">#</a>get(selector, [options], [callback]) -> promise
+### <a name="get" href="#wiki-get">#</a>get(selector, [options], [callback]) -> promise
 
 Retrieves the designated record(s) from table. Returns a promise resolving to an array of records.
 
-###### Parameters
+##### Parameters
 
 Name | Type | Description
 :--- | :--- | :---
@@ -117,7 +26,7 @@ selector | boolean, number, string, Date, object, Array, null | selector to matc
 options | object | query options (optional)
 callback | function | e.g. function (err, records) {}; (optional)
 
-###### Query options
+##### Query options
 
 Name | Type | Description
 :--- | :--- | :---
@@ -125,7 +34,7 @@ order | string, object, Array | an order expression to sort returned records
 limit | string, number | max number of records to return from table - must be a positive integer, i.e. limit > 0
 offset | string, number | number of records to skip from table - must be a non-negative integer, i.e. offset >= 0
 
-###### Example
+##### Example
 
 ```javascript
 table.get({age: 30}, {
@@ -141,11 +50,11 @@ table.get({age: 30}, {
 });
 ```
 
-#### <a name="count" href="#wiki-count">#</a>count(selector, [options], [callback]) -> promise
+### <a name="count" href="#wiki-count">#</a>count(selector, [options], [callback]) -> promise
 
 Counts the designated records in table. Returns a promise resolving to the count of records.
 
-###### Parameters
+##### Parameters
 
 Name | Type | Description
 :--- | :--- | :---
@@ -153,14 +62,14 @@ selector | boolean, number, string, Date, object, Array, null | selector to matc
 options | object | query options (optional)
 callback | function | e.g. function (err, records) {}; (optional)
 
-###### Query options
+##### Query options
 
 Name | Type | Description
 :--- | :--- | :---
 limit | string, number | max number of records to return from table - must be a positive integer, i.e. limit > 0
 offset | string, number | number of records to skip from table - must be a non-negative integer, i.e. offset >= 0
 
-###### Example
+##### Example
 
 ```javascript
 table.count({age: 30}).then(function (n) {
@@ -169,3 +78,94 @@ table.count({age: 30}).then(function (n) {
   console.error(err);
 });
 ```
+
+### <a name="hasColumn" href="#wiki-hasColumn">#</a>hasColumn(column) -> boolean
+
+Indicates whether the specified column exists in table.
+
+##### Parameters
+
+Name | Type | Description
+:--- | :--- | :---
+column | string | the name of the column
+
+##### Example
+
+```javascript
+if (table.hasColumn('id')) {
+  console.log('Column "id" exists in table');
+}
+```
+
+##### Notes
+
+* This method will always return false until the table's database is ready.
+
+### <a name="isPrimaryKey" href="#wiki-isPrimaryKey">#</a>isPrimaryKey(*columns) -> boolean
+
+Indicates whether the specified column(s) represent a primary key in table.
+
+##### Parameters
+
+Name | Type | Description
+:--- | :--- | :---
+columns | ...string | the name(s) of column(s)
+
+##### Example
+
+```javascript
+if (table.isPrimaryKey('employee_id', 'company_id')) {
+  console.log('Table has a compound primary key, consisting of employee_id + company_id');
+}
+```
+
+##### Notes
+
+* This method will always return false until the table's database is ready.
+* Primary keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params in this function.
+
+### <a name="isUniqueKey" href="#wiki-isUniqueKey">#</a>isUniqueKey(*columns) -> boolean
+
+Indicates whether the specified column(s) represent a unique key in table.
+
+##### Parameters
+
+Name | Type | Description
+:--- | :--- | :---
+columns | ...string | the name(s) of column(s)
+
+##### Example
+
+```javascript
+if (table.isUniqueKey('uuid')) {
+  console.log('Column "uuid" is unique key in table');
+}
+```
+
+##### Notes
+
+* This method will always return false until the table's database is ready.
+* Unique keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params.
+
+### <a name="isIndexKey" href="#wiki-isIndexKey">#</a>isIndexKey(*columns) -> boolean
+
+Indicates whether the specified column(s) represent a index key in table.
+
+##### Parameters
+
+Name | Type | Description
+:--- | :--- | :---
+columns | ...string | the name(s) of column(s)
+
+##### Example
+
+```javascript
+if (table.isIndexKey('firstname', 'lastname')) {
+  console.log('You may user firstname + lastname to retrieve records efficiently');
+}
+```
+
+##### Notes
+
+* This method will always return false until the table's database is ready.
+* Index keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params.
