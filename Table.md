@@ -7,6 +7,9 @@ A detailed description of the Table class, part of the Naomi relational database
 * [Methods](#wiki-methods)
   * [get(selector, [options], [callback])](#wiki-get)
   * [count(selector, [options], [callback])](#wiki-count)
+  * [del(selector, [options], [callback])](#wiki-del)
+  * [set(records, [callback])](#wiki-set)
+  * [add(records, [callback])](#wiki-add)
   * [hasColumn(column)](#wiki-hasColumn)
   * [isPrimaryKey(*columns)](#wiki-isPrimaryKey)
   * [isUniqueKey(*columns)](#wiki-isUniqueKey)
@@ -37,7 +40,7 @@ offset | string, number | number of records to skip from table - must be a non-n
 ##### Example
 
 ```javascript
-table.get({age: 30}, {
+employees.get({age: 30}, {
   order: {lastname: 'desc'},
   limit: 5,
   offset: 2
@@ -72,8 +75,8 @@ offset | string, number | number of records to skip from table - must be a non-n
 ##### Example
 
 ```javascript
-table.count({age: 30}).then(function (n) {
-  console.log(n + ' records found');
+employees.count({age: 30}).then(function (n) {
+  console.log(n + ' employees found');
 }).catch(function (err) {
   console.error(err);
 });
@@ -101,8 +104,34 @@ limit | string, number | max number of records to return from table - must be a 
 ##### Example
 
 ```javascript
-table.del({id: 1}).then(function () {
-  console.log('Record with id 1 has been deleted');
+employees.del({id: 1}).then(function () {
+  console.log('Employee with id 1 has been deleted');
+}).catch(function (err) {
+  console.error(err);
+});
+```
+
+### <a name="set" href="#wiki-set">#</a>set(records, [callback]) -> promise
+
+Creates or updates (if already exists) the specified record(s) in table. Returns a promise with the primary key(s) of the created/updated records.
+
+##### Parameters
+
+Name | Type | Description
+:--- | :--- | :---
+records | object, Array | the records to create/update
+callback | function | a callback function (optional)
+
+##### Example
+
+```javascript
+employees.set({
+  id: 2,
+  firstname: 'Donnie',
+  lastname: 'Azoff',
+  age: 37
+}).then(function (pk) {
+  // do something with primary key
 }).catch(function (err) {
   console.error(err);
 });
