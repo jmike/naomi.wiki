@@ -17,7 +17,7 @@ Creates and returns a new Database of the designated type.
 
 Name | Type | Description | Notes
 :--- | :--- | :--- | :---
-type | string | the Database type, i.e. "mysql", "postgres" | required
+type | string | the database type, i.e. "mysql", "postgres" | required
 properties | object | connection properties | optional
 
 ###### Available connection properties
@@ -31,7 +31,7 @@ password | string | the password of the user |
 database | string | the name of the database | 
 poolSize | number | number of unique connections to maintain in the pool | default: `10`
 poolIdleTimeout | number | max milliseconds a connection can go unused before it is removed from the pool and destroyed | default: `30000`
-reapIntervalMillis | number | frequency to check for idle clients within the client pool | default: `1000`.
+reapIntervalMillis | number | frequency to check for idle clients within the client pool | default: `1000`
 
 ##### Example
 
