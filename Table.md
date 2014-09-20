@@ -85,11 +85,11 @@ Counts the designated records in table. Returns a promise resolving to the count
 
 ##### Parameters
 
-Name | Type | Description
-:--- | :--- | :---
-selector | boolean, number, string, Date, object, Array, null | selector to match records in table
-options | object | query options (optional)
-callback | function | a callback function (optional)
+Name | Type | Description | Notes
+:--- | :--- | :--- | :---
+selector | boolean, number, string, Date, object, Array, null | selector to match records in table | required
+options | object | query options | optional
+callback | function | a callback function | optional
 
 ###### Available query options
 
@@ -114,11 +114,11 @@ Deletes the designated records from table. Returns a promise.
 
 ##### Parameters
 
-Name | Type | Description
-:--- | :--- | :---
-selector | boolean, number, string, Date, object, Array, null | selector to match records in table
-options | object | query options (optional)
-callback | function | a callback function (optional)
+Name | Type | Description | Notes
+:--- | :--- | :--- | :---
+selector | boolean, number, string, Date, object, Array, null | selector to match records in table | required
+options | object | query options | optional
+callback | function | a callback function | optional
 
 ###### Available query options
 
@@ -143,10 +143,10 @@ Creates the specified record(s) in table. Returns a promise with the primary key
 
 ##### Parameters
 
-Name | Type | Description
-:--- | :--- | :---
-records | object, Array | the records to create
-callback | function | a callback function (optional)
+Name | Type | Description| Notes
+:--- | :--- | :--- | :---
+records | object, Array | the records to create | required
+callback | function | a callback function | optional
 
 ##### Example
 
@@ -172,10 +172,10 @@ Creates or updates (if already exists) the specified record(s) in table. Returns
 
 ##### Parameters
 
-Name | Type | Description
-:--- | :--- | :---
-records | object, Array | the records to create/update
-callback | function | a callback function (optional)
+Name | Type | Description | Notes
+:--- | :--- | :--- | :---
+records | object, Array | the records to create/update | required
+callback | function | a callback function | optional
 
 ##### Example
 
@@ -202,9 +202,9 @@ Indicates whether the specified column exists in table.
 
 ##### Parameters
 
-Name | Type | Description
-:--- | :--- | :---
-column | string | the name of the column
+Name | Type | Description | Notes
+:--- | :--- | :--- | :---
+column | string | the name of the column | required
 
 ##### Example
 
@@ -224,9 +224,9 @@ Indicates whether the specified column(s) represent a primary key in table.
 
 ##### Parameters
 
-Name | Type | Description
-:--- | :--- | :---
-columns | ...string | the name(s) of column(s)
+Name | Type | Description | Notes
+:--- | :--- | :--- | :---
+columns | ...string | the name(s) of column(s) | required
 
 ##### Example
 
@@ -247,9 +247,9 @@ Indicates whether the specified column(s) represent a unique key in table.
 
 ##### Parameters
 
-Name | Type | Description
-:--- | :--- | :---
-columns | ...string | the name(s) of column(s)
+Name | Type | Description | Notes
+:--- | :--- | :--- | :---
+columns | ...string | the name(s) of column(s) | required
 
 ##### Example
 
@@ -270,9 +270,9 @@ Indicates whether the specified column(s) represent a index key in table.
 
 ##### Parameters
 
-Name | Type | Description
-:--- | :--- | :---
-columns | ...string | the name(s) of column(s)
+Name | Type | Description | Notes
+:--- | :--- | :--- | :---
+columns | ...string | the name(s) of column(s) | required
 
 ##### Example
 
