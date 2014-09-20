@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 type | string | the Database type, i.e. "mysql", "postgres" | required
 properties | object | connection properties | optional
 
-#### Available connection properties
+###### Available connection properties
 
 Name | Type | Description | Notes
 :--- | :--- | :--- | :---
@@ -33,7 +33,7 @@ poolSize | number | number of unique connections to maintain in the pool | defau
 poolIdleTimeout | number | max milliseconds a connection can go unused before it is removed from the pool and destroyed | default: `30000`
 reapIntervalMillis | number | frequency to check for idle clients within the client pool | default: `1000`.
 
-###### Example
+##### Example
 
 ```javascript
 var db = naomi.create('postgres', {
@@ -45,7 +45,7 @@ var db = naomi.create('postgres', {
 });
 ```
 
-###### Notes
+##### Notes
 
 Naomi automatically reads and assigns the following environmental variables to connection properties, depending on the database type.
 
