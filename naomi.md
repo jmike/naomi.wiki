@@ -9,22 +9,29 @@ A detailed description of the naomi module.
 
 ## Methods
 
-#### <a name="create" href="#wiki-create">#</a>create(type, properties) -> [Database](https://github.com/jmike/naomi/wiki/Database)
+### <a name="create" href="#wiki-create">#</a>create(type, properties) -> [Database](https://github.com/jmike/naomi/wiki/Database)
 
 Creates and returns a new Database of the designated type.
 
-###### Parameters
+##### Parameters
 
-1. type - {string} the Database type, i.e. "mysql", "postgres"..
-2. properties - {object} **optional** connection properties.
-  * host {string} hostname of the database server.
-  * port {(string|number)} port number of the database server.
-  * user {string} user to access the database.
-  * password {string} the password of the user.
-  * database {string} the name of the database.
-  * poolSize {number} number of unique connections to maintain in the pool - default: 10.
-  * poolIdleTimeout {number} max milliseconds a connection can go unused before it is removed from the pool and destroyed - default: 30000.
-  * reapIntervalMillis {number} frequency to check for idle clients within the client pool - default: 1000.
+Name | Type | Description | Notes
+:--- | :--- | :--- | :---
+type | string | the Database type, i.e. "mysql", "postgres" | required
+properties | object | connection properties | optional
+
+#### Available connection properties
+
+Name | Type | Description | Notes
+:--- | :--- | :--- | :---
+host | string | hostname of the database server | default: `localhost`
+port | string | port number of the database server | default: `3306` (mysql), `5432` (postgres)
+user | string | user to access the database | default: `root`
+password | string | the password of the user | 
+database | string | the name of the database | 
+poolSize | number | number of unique connections to maintain in the pool | default: 10
+poolIdleTimeout | number | max milliseconds a connection can go unused before it is removed from the pool and destroyed | default: 30000
+reapIntervalMillis | number | frequency to check for idle clients within the client pool | default: 1000.
 
 ###### Example
 
@@ -40,7 +47,7 @@ var db = naomi.create('postgres', {
 
 ###### Notes
 
-Naomi automatically reads and assigns the following environmental variables to connection properties, depending on the database type.
+* Naomi automatically reads and assigns the following environmental variables to connection properties, depending on the database type.
 
  | MySQL | Postgres
 :--- | :--- | :---
