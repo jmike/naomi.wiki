@@ -18,7 +18,7 @@ A detailed description of the Table class, part of the Naomi relational database
 
 ## Quick start
 
-Create a new Table using the Database#extend() method of an **existing** database instance.
+Create a new Table using the [Database#extend()](https://github.com/jmike/naomi/wiki/Database#extend) method of an **existing** database instance.
 
 ```javascript
 var employees = db.extend('employees');
