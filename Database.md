@@ -196,8 +196,14 @@ var accounts = db.extend('accounts', {
 
 ## Events
 
-#### <a name="connect-event" href="#wiki-connect-event">@</a>connect
+### <a name="connect-event" href="#wiki-connect-event">@</a>connect
 
-#### <a name="ready-event" href="#wiki-ready-event">@</a>ready
+"connect" is emitted when the database connection is established.
 
-#### <a name="disconnect-event" href="#wiki-disconnect-event">@</a>disconnect
+### <a name="ready-event" href="#wiki-ready-event">@</a>ready
+
+"ready" is emitted when metadata are loaded into memory.
+
+### <a name="disconnect-event" href="#wiki-disconnect-event">@</a>disconnect
+
+"disconnect" is emitted when the database is disconnected.
