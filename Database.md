@@ -4,6 +4,7 @@ A detailed description of the Database class, part of the Naomi relational datab
 
 ## Table of Contents
 
+* [Quick start](#wiki-quick-start)
 * [Methods](#wiki-methods)
   * [connect([callback])](#wiki-connect)
   * [disconnect([callback])](#wiki-disconnect)
@@ -16,6 +17,14 @@ A detailed description of the Database class, part of the Naomi relational datab
   * [connect](#wiki-connect-event)
   * [ready](#wiki-ready-event)
   * [disconnect](#wiki-disconnect-event)
+
+## Quick start
+
+Create a new Database using the [naomi#create()](https://github.com/jmike/naomi/wiki/naomi#create).
+
+```javascript
+var employees = db.extend('employees');
+```
 
 ## Methods
 
