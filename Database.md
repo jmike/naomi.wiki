@@ -20,10 +20,16 @@ A detailed description of the Database class, part of the Naomi relational datab
 
 ## Quick start
 
-Create a new Database using the [naomi#create()](https://github.com/jmike/naomi/wiki/naomi#create).
+Create a new Database using the [naomi#create()](https://github.com/jmike/naomi/wiki/naomi#create) method.
 
 ```javascript
-var employees = db.extend('employees');
+var db = naomi.create('mysql', {
+  host: 'localhost',
+  port: 3306,
+  user: 'user',
+  password: 'password',
+  database: 'schema'
+});
 ```
 
 ## Methods
