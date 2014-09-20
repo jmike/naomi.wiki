@@ -29,9 +29,9 @@ port | string | port number of the database server | default: `3306` (mysql), `5
 user | string | user to access the database | default: `root`
 password | string | the password of the user | 
 database | string | the name of the database | 
-poolSize | number | number of unique connections to maintain in the pool | default: 10
-poolIdleTimeout | number | max milliseconds a connection can go unused before it is removed from the pool and destroyed | default: 30000
-reapIntervalMillis | number | frequency to check for idle clients within the client pool | default: 1000.
+poolSize | number | number of unique connections to maintain in the pool | default: `10`
+poolIdleTimeout | number | max milliseconds a connection can go unused before it is removed from the pool and destroyed | default: `30000`
+reapIntervalMillis | number | frequency to check for idle clients within the client pool | default: `1000`.
 
 ###### Example
 
@@ -47,12 +47,12 @@ var db = naomi.create('postgres', {
 
 ###### Notes
 
-* Naomi automatically reads and assigns the following environmental variables to connection properties, depending on the database type.
+Naomi automatically reads and assigns the following environmental variables to connection properties, depending on the database type.
 
  | MySQL | Postgres
 :--- | :--- | :---
-host | MYSQL_HOST | POSTGRES_HOST
-port | MYSQL_PORT | POSTGRES_PORT
-user | MYSQL_USER | POSTGRES_USER
-password | MYSQL_PASSWORD | POSTGRES_PASSWORD
-database | MYSQL_DATABASE | POSTGRES_DATABASE
+host | `MYSQL_HOST` | `POSTGRES_HOST`
+port | `MYSQL_PORT` | `POSTGRES_PORT`
+user | `MYSQL_USER` | `POSTGRES_USER`
+password | `MYSQL_PASSWORD` | `POSTGRES_PASSWORD`
+database | `MYSQL_DATABASE` | `POSTGRES_DATABASE`
