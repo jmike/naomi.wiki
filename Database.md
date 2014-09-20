@@ -51,7 +51,7 @@ db.disconnect().then(function () {
 
 ##### Notes
 
-* The database will become practically useless after calling this method.
+* The database instance will become practically useless after calling this method.
 
 ### <a name="query" href="#wiki-query">#</a>query(sql, [params], [options], [callback]) -> Promise
 
