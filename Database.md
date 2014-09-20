@@ -1,14 +1,14 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Database**
 
-A detailed description of the Database class, part of the Naomi ORM.
+A detailed description of the Database class, part of the Naomi relational database client.
 
 ## Table of Contents
 
 * [Methods](#wiki-methods)
-  * [constructor(config)](#wiki-constructor)
   * [connect([callback])](#wiki-connect)
   * [disconnect([callback])](#wiki-disconnect)
   * [query(sql, [params], [options], [callback])](#wiki-query)
+  * [beginTransaction([callback])](#wiki-beginTransaction)
   * [hasTable(tableName)](#wiki-hasTable)
   * [getTableMeta(tableName)](#wiki-getTableMeta)
   * [extend(tableName, [customProperties])](#wiki-extend)
@@ -19,31 +19,27 @@ A detailed description of the Database class, part of the Naomi ORM.
 
 ## Methods
 
-#### <a name="constructor" href="#wiki-constructor">#</a>constructor(config) -> Database
+### <a name="connect" href="#wiki-connect">#</a>connect([callback]) -> Promise 
 
-Constructs a new Database instance.
-Please don't use this constructor directly, use [naomi#create](https://github.com/jmike/naomi/wiki/naomi#create) instead.
+Attempts to connect to the database server, using the connection properties specified in naomi#create().
 
-#### <a name="connect" href="#wiki-connect">#</a>connect([callback]) -> Promise 
-
-Attempts to connect to the database server, using the connection properties specified at construction time.
-
-###### Example
+##### Example
 
 ```javascript
-db.connect().then(function () {
-  // connection established
-}).catch(function (err) {
-  console.error(err);
-});
+db.connect()
+  .then(function () {
+    // connection established
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
 ```
 
-#### <a name="disconnect" href="#wiki-disconnect">#</a>disconnect([callback]) -> Promise
+### <a name="disconnect" href="#wiki-disconnect">#</a>disconnect([callback]) -> Promise
 
-Gracefully closes any open connection(s) to the database server.
-Please note: the database will become practically useless after calling this method.
+Gracefully closes open connection(s) to the database server.
 
-###### Example
+##### Example
 
 ```javascript
 db.disconnect().then(function () {
@@ -53,46 +49,75 @@ db.disconnect().then(function () {
 });
 ```
 
-#### <a name="query" href="#wiki-query">#</a>query(sql, [params], [options], [callback]) -> Promise
+##### Notes
 
-Runs the given SQL query to the database. Returns a promise resolving to the query results.
+* The database will become practically useless after calling this method.
 
-###### Parameters
+### <a name="query" href="#wiki-query">#</a>query(sql, [params], [options], [callback]) -> Promise
 
-1. sql - {string} a parameterized SQL statement.
-2. params - {Array} **optional** array of parameter values.
-3. options - {object} **optional** query options.
-4. callback - {function} **optional** callback function, e.g. function(err, records) {}.
+Runs the given parameterised SQL query and returns a promise resolving to the query results.
 
-###### Example
+##### Parameters
+
+Name | Type | Description| Notes
+:--- | :--- | :--- | :---
+sql | string | a parameterized SQL statement | required
+params | Array | array of parameter values | optional
+options | object | query options | optional
+callback | function | callback function | optional
+
+##### Example
 
 ```javascript
 var sql = 'SELECT * FROM accounts WHERE id = ? OR age > ?;',
   params = [1, 18];
 
-db.query(sql, params).then(function (records) {
-  if (records.length === 0) {
-    // query returned no results
-  } else {
-    records.forEach(function (r) {
-      // do something with record
-    });
-  }
-}).catch(function (err) {
-  console.error(err);
-});
+db.query(sql, params)
+  .then(function (records) {
+    if (records.length === 0) {
+      // query returned no results
+    } else {
+      records.forEach(function (r) {
+        // do something with record
+      });
+    }
+  }).catch(function (err) {
+    console.error(err);
+  });
 ```
 
-#### <a name="hasTable" href="#wiki-hasTable">#</a>hasTable(tableName) -> boolean
+### <a name="beginTransaction" href="#wiki-beginTransaction">#</a>beginTransaction([callback]) -> Promise
+
+Returns a promise resolving to a new Transaction.
+
+##### Parameters
+
+Name | Type | Description| Notes
+:--- | :--- | :--- | :---
+callback | function | callback function | optional
+
+##### Example
+
+```javascript
+db.beginTransaction()
+  .then(function (transaction) {
+    // do something with transaction
+  }).catch(function (err) {
+    console.error(err);
+  });
+```
+
+### <a name="hasTable" href="#wiki-hasTable">#</a>hasTable(tableName) -> boolean
 
 Indicates whether the designated table exists in database.
-_Please note: this method will always return false until the database is ready._
 
-###### Parameters
+##### Parameters
 
-1. tableName - {String} the name of the table.
+Name | Type | Description| Notes
+:--- | :--- | :--- | :---
+tableName | string | the name of the table | required
 
-###### Example
+##### Example
 
 ```javascript
 if (db.hasTable('accounts')) {
@@ -100,32 +125,42 @@ if (db.hasTable('accounts')) {
 }
 ```
 
-#### <a name="getTableMeta" href="#wiki-getTableMeta">#</a>getTableMeta(tableName) -> object | null
+##### Notes
+
+* This method will always return false until the database emits ready, which effectively means that metadata have been loaded in memory.
+
+### <a name="getTableMeta" href="#wiki-getTableMeta">#</a>getTableMeta(tableName) -> object | null
 
 Returns the designated table's metadata.
-_Please note: this method will always return null until the database is ready._
 
-###### Parameters
+##### Parameters
 
-1. tableName - {String} the name of the table.
+Name | Type | Description| Notes
+:--- | :--- | :--- | :---
+tableName | string | the name of the table | required
 
-###### Example
+##### Example
 
 ```javascript
-var meta = db.getTableMeta('accounts');
+var meta = db.getTableMeta('account');
 ```
 
-#### <a name="extend" href="#wiki-extend">#</a>extend(tableName, [customProperties]) -> [Table](https://github.com/jmike/naomi/wiki/Table)
+##### Notes
+
+* This method will always return false until the database emits ready, which effectively means that metadata have been loaded in memory.
+
+### <a name="extend" href="#wiki-extend">#</a>extend(tableName, [customProperties]) -> [Table](https://github.com/jmike/naomi/wiki/Table)
 
 Returns a new [Table](https://github.com/jmike/naomi/wiki/Table), extended with the given properties and methods.
-_Please note: this function will not create a new table on database - it will merely reference an existing one._
 
-###### Parameters
+##### Parameters
 
-1. name - {String} the name of the table in database.
-2. customProperties - {Object} **optional** custom properties and methods.
+Name | Type | Description| Notes
+:--- | :--- | :--- | :---
+tableName | string | the name of the table | required
+customProperties | object | custom properties and methods | optional
 
-###### Example
+##### Example
 
 ```javascript
 var accounts = db.extend('accounts', {
@@ -139,6 +174,10 @@ var accounts = db.extend('accounts', {
 
 });
 ```
+
+##### Notes
+
+* This function will not create a new table on database - it will merely reference an existing one.
 
 ## Events
 
