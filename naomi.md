@@ -5,11 +5,11 @@ A detailed description of the naomi module.
 ## Table of Contents
 
 * [Methods](#wiki-methods)
-  * [create(type, properties)](#wiki-create)
+  * [create(type, [properties])](#wiki-create)
 
 ## Methods
 
-### <a name="create" href="#wiki-create">#</a>create(type, properties) -> [Database](https://github.com/jmike/naomi/wiki/Database)
+### <a name="create" href="#wiki-create">#</a>create(type, [properties]) -> [Database](https://github.com/jmike/naomi/wiki/Database)
 
 Creates and returns a new Database of the designated type.
 
