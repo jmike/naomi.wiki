@@ -195,6 +195,7 @@ employees.set({
 ##### Notes
 
 * This method is both for inserting and updating records in table, similar to the HTTP PUT method.
+* You may update a record based on a primary key or a unique key.
 
 ### <a name="hasColumn" href="#wiki-hasColumn">#</a>hasColumn(column) -> boolean
 
@@ -216,7 +217,7 @@ if (table.hasColumn('id')) {
 
 ##### Notes
 
-* This method will always return false until the table's database is ready.
+* This method will always return false until database emits ready, which effectively means that metadata have been loaded in memory.
 
 ### <a name="isPrimaryKey" href="#wiki-isPrimaryKey">#</a>isPrimaryKey(*columns) -> boolean
 
@@ -238,7 +239,7 @@ if (table.isPrimaryKey('employee_id', 'company_id')) {
 
 ##### Notes
 
-* This method will always return false until the table's database is ready.
+* This method will always return false until database emits ready, which effectively means that metadata have been loaded in memory.
 * Primary keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params in this function.
 
 ### <a name="isUniqueKey" href="#wiki-isUniqueKey">#</a>isUniqueKey(*columns) -> boolean
@@ -261,7 +262,7 @@ if (table.isUniqueKey('uuid')) {
 
 ##### Notes
 
-* This method will always return false until the table's database is ready.
+* This method will always return false until database emits ready, which effectively means that metadata have been loaded in memory.
 * Unique keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params.
 
 ### <a name="isIndexKey" href="#wiki-isIndexKey">#</a>isIndexKey(*columns) -> boolean
@@ -284,5 +285,5 @@ if (table.isIndexKey('firstname', 'lastname')) {
 
 ##### Notes
 
-* This method will always return false until the table's database is ready.
+* This method will always return false until database emits ready, which effectively means that metadata have been loaded in memory.
 * Index keys may be compound, i.e. composed of multiple columns, hence the acceptance of multiple params.
