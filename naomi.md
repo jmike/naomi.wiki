@@ -4,8 +4,17 @@ A detailed description of the naomi module.
 
 ## Table of Contents
 
+* [Quick start](#wiki-quick-start)
 * [Methods](#wiki-methods)
   * [create(type, [properties])](#wiki-create)
+
+## Quick start
+
+Reference naomi by requiring the homonymous module.
+
+```javascript
+var naomi = require('naomi');
+```
 
 ## Methods
 
