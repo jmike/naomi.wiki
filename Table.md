@@ -41,8 +41,6 @@ var employees = db.extend('employees', {
 });
 ```
 
-Please note: this method will not create a new table on database - it will merely reference an existing one.
-
 ## Methods
 
 ### <a name="get" href="#wiki-get">#</a>get(selector, [options], [callback]) -> promise
@@ -51,11 +49,11 @@ Retrieves the designated record(s) from table. Returns a promise resolving to an
 
 ##### Parameters
 
-Name | Type | Description
-:--- | :--- | :---
-selector | boolean, number, string, Date, object, Array, null | selector to match records in table
-options | object | query options (optional)
-callback | function | a callback function (optional)
+Name | Type | Description | Notes
+:--- | :--- | :--- | :---
+selector | boolean, number, string, Date, object, Array, null | selector to match records in table | required
+options | object | query options | optional
+callback | function | a callback function | optional
 
 ###### Available query options
 
