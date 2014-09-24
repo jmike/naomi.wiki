@@ -1,1 +1,3 @@
-Welcome to the naomi wiki!
+## Table of Contents
+
+* [API reference](API-reference)
