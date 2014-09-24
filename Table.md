@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Table**
 
-A detailed description of the Table class, part of the Naomi relational database client.
+A detailed description of the Table class.
 
 ## Table of Contents
 
@@ -18,13 +18,13 @@ A detailed description of the Table class, part of the Naomi relational database
 
 ## Quick start
 
-Create a new Table using the [Database#extend()](https://github.com/jmike/naomi/wiki/Database#extend) method of an **existing** database instance.
+Create a new Table using the [Database#extend()](https://github.com/jmike/naomi/wiki/Database#extend) method of an _existing_ database instance.
 
 ```javascript
 var employees = db.extend('employees');
 ```
 
-You may also add custom methods to the table, which is useful for complex queries.
+You may also add custom methods to the table, which is useful for structuring complex queries.
 
 ```javascript
 var employees = db.extend('employees', {
@@ -66,17 +66,21 @@ offset | string, number | number of records to skip from table - must be a non-n
 ##### Example
 
 ```javascript
-employees.get({age: 30}, {
+employees.get({
+  age: 30
+}, {
   order: {lastname: 'desc'},
   limit: 5,
   offset: 2
-}).then(function (records) {
-  if (records.length !== 0) {
-    // do something with records
-  }
-}).catch(function (err) {
-  console.error(err);
-});
+})
+  .then(function (records) {
+    if (records.length !== 0) {
+      // do something with records
+    }
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
 ```
 
 ### <a name="count" href="#wiki-count">#</a>count(selector, [options], [callback]) -> promise
@@ -101,11 +105,13 @@ offset | string, number | number of records to skip from table - must be a non-n
 ##### Example
 
 ```javascript
-employees.count({age: 30}).then(function (n) {
-  console.log(n + ' employees found');
-}).catch(function (err) {
-  console.error(err);
-});
+employees.count({age: 30})
+  .then(function (n) {
+    console.log(n + ' employees found');
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
 ```
 
 ### <a name="del" href="#wiki-del">#</a>del(selector, [options], [callback]) -> promise
@@ -130,11 +136,13 @@ limit | string, number | max number of records to return from table - must be a 
 ##### Example
 
 ```javascript
-employees.del({id: 1}).then(function () {
-  console.log('Employee with id 1 has been deleted');
-}).catch(function (err) {
-  console.error(err);
-});
+employees.del({id: 1})
+  .then(function () {
+    console.log('Employee #1 has been deleted');
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
 ```
 
 ### <a name="add" href="#wiki-add">#</a>add(records, [callback]) -> promise
@@ -155,11 +163,13 @@ employees.add({
   firstname: 'Donnie',
   lastname: 'Azoff',
   age: 36
-}).then(function (pk) {
-  // do something with primary key
-}).catch(function (err) {
-  console.error(err);
-});
+})
+  .then(function (pk) {
+    // do something with primary key
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
 ```
 
 ##### Notes
@@ -185,11 +195,13 @@ employees.set({
   firstname: 'Donnie',
   lastname: 'Azoff',
   age: 37
-}).then(function (pk) {
-  // do something with primary key
-}).catch(function (err) {
-  console.error(err);
-});
+})
+  .then(function (pk) {
+    // do something with primary key
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
 ```
 
 ##### Notes
