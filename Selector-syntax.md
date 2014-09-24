@@ -79,6 +79,30 @@ This will result to the following SQL, run under the hood:
 ```sql
 SELECT * FROM `employees` WHERE `first_name` = 'Thomas' AND `last_name` ='Anderson';
 ```
+
+## Multiple selectors
+
+Multiple selector can be used to match X or Y records in table.
+
+```javascript
+employees.get([1, {
+  first_name: 'Thomas',
+  last_name: 'Anderson'
+}])
+  .then(function (records) {
+    // do something with records
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
+```
+
+This will result to the following SQL, run under the hood:
+
+```sql
+SELECT * FROM `employees` WHERE `id` = 1 OR `first_name` = 'Thomas' AND `last_name` ='Anderson';
+```
+
 ## Allowed operators
 
 * `=` - equal operator
