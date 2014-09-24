@@ -57,9 +57,6 @@ Commits the transaction.
 
 ##### Parameters
 
-* `sql` _(string)_ a parameterised SQL statement
-* `params` _(Array<*>)_ optional array of parameter values
-* `options` _(object)_ optional query options
 * `callback` _(function)_ optional callback function
 
 ##### Example
