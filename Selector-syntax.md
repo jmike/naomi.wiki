@@ -13,7 +13,7 @@ They were never meant to replace the expressiveness of a WHERE clause. They do h
 
 ## Quick start
 
-Selectors are used in (Table#get())[Table#get], (Table#count())[Table#count] and (Table#del())[Table#del] methods.
+Selectors are used in [Table#get()](Table#get), [Table#count()](Table#count) and [Table#del()](Table#del) methods.
 
 ```javascript
 employees.get({age: 30})
