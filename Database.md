@@ -20,7 +20,7 @@ A detailed description of the Database class, part of Naomi relational database 
 
 ## Quick start
 
-Create a new Database using the [naomi#create()](https://github.com/jmike/naomi/wiki/naomi#create) method.
+Create a new Database using the [naomi#create()](naomi#create) method.
 
 ```javascript
 var db = naomi.create('mysql', {
@@ -157,9 +157,9 @@ var meta = db.getTableMeta('account');
 
 * This method will always return false until the database emits ready, which effectively means that metadata have been loaded in memory.
 
-### <a name="extend" href="#wiki-extend">#</a>extend(tableName, [customProperties]) -> [Table](https://github.com/jmike/naomi/wiki/Table)
+### <a name="extend" href="#wiki-extend">#</a>extend(tableName, [customProperties]) -> [Table](Table)
 
-Returns a new [Table](https://github.com/jmike/naomi/wiki/Table), extended with the given properties and methods.
+Returns a new [Table](Table), extended with the given properties and methods.
 
 ##### Parameters
 
