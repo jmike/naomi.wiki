@@ -15,7 +15,7 @@ They were never meant to replace the expressiveness of a _WHERE clause_. They do
 
 ## Quick start
 
-Selectors are used in [Table#get()](Table#get), [Table#count()](Table#count) and [Table#del()](Table#del) methods.
+Selectors are used in [Table#get()](Table#get), [Table#count()](Table#count) and [Table#del()](Table#del) methods. The most common form of a selector is `{column: value}`.
 
 ##### Example
 
