@@ -33,9 +33,10 @@ var employees = db.extend('employees', {
     var sql = 'SELECT COUNT(*) AS "count" FROM employees WHERE lastname = ?;',
       params = [lastname];
 
-    return db.query(sql, params).then(function (records) {
-      return records[0].count;
-    });
+    return db.query(sql, params)
+      .then(function (records) {
+        return records[0].count;
+      });
   }
 
 });
