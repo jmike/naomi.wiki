@@ -1,8 +1,6 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Selector syntax**
 
-Selectors are used to match records in database. 
-
-They were never meant to replace the expressiveness of a _WHERE clause_. They do however try to provide a simple, quick, self-explanatory way of matching records.
+Selectors are used to match records in database. They were never meant to replace the expressiveness of a _WHERE clause_. They do however try to provide a simple, quick, self-explanatory way of matching records.
 
 ## Table of Contents
 
@@ -57,6 +55,30 @@ This will result to the following SQL, run under the hood:
 SELECT * FROM `employees` WHERE `id` = 1;
 ```
 
+## Composite selectors
+
+Composite selector are used to match records based on multiple columns.
+
+##### Example
+
+```javascript
+employees.get({
+  first_name: 'Thomas',
+  last_name: 'Anderson'
+})
+  .then(function (records) {
+    // do something with records
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
+```
+
+This will result to the following SQL, run under the hood:
+
+```sql
+SELECT * FROM `employees` WHERE `first_name` = 'Thomas' AND `last_name` ='Anderson';
+```
 ## Allowed operators
 
 * `=` - equal operator
