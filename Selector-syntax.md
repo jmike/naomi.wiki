@@ -57,7 +57,7 @@ SELECT * FROM `employees` WHERE `id` = 1;
 
 ## Composite selectors
 
-Composite selector are used to match records based on multiple columns.
+Composite selector can be used to match records based on multiple columns.
 
 ##### Example
 
@@ -82,7 +82,7 @@ SELECT * FROM `employees` WHERE `first_name` = 'Thomas' AND `last_name` ='Anders
 
 ## Multiple selectors
 
-Multiple selector can be used to match X or Y records in table.
+Multiple selectors can be used to match X or Y records in table.
 
 ```javascript
 employees.get([1, {
