@@ -103,6 +103,26 @@ This will result to the following SQL, run under the hood:
 SELECT * FROM `employees` WHERE `id` = 1 OR `first_name` = 'Thomas' AND `last_name` ='Anderson';
 ```
 
+## Using operators
+
+Operators can be used when equality is not enough.
+
+```javascript
+employees.get({age: {'>': 40}})
+  .then(function (records) {
+    // do something with records
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
+```
+
+This will result to the following SQL, run under the hood:
+
+```sql
+SELECT * FROM `employees` WHERE `age` > 40;
+```
+
 ## Allowed operators
 
 * `=` - equal operator
