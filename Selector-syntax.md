@@ -5,7 +5,25 @@ They were never meant to replace the expressiveness of a WHERE clause. They do h
 ## Table of Contents
 
 * [Quick start](#wiki-quick-start)
+* [Plain value selectors](#wiki-plain-value-selectors)
+* [Composite selectors](#wiki-composite-selectors)
+* [Multiple selectors](#wiki-multiple-selectors)
+* [Using operators](#wiki-using-operators)
 * [Allowed operators](#wiki-operators)
+
+## Quick start
+
+Selectors are used in (Table#get())[Table#get], (Table#count())[Table#count] and (Table#del())[Table#del] methods.
+
+```javascript
+employees.get({age: 30})
+  .then(function (records) {
+    // do something with records
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
+```
 
 ## Allowed operators
 
