@@ -1,5 +1,7 @@
 > [Wiki](Home) ▸ **Introduction**
 
+Naomi is simple relational db client for Node.js that takes care of the repetitive CRUD tasks, while providing an easy interface for custom queries.
+
 ## Installation
 
 ```
