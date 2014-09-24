@@ -50,19 +50,12 @@ Retrieves the designated record(s) from table. Returns a promise resolving to an
 
 ##### Parameters
 
-Name | Type | Description | Notes
-:--- | :--- | :--- | :---
-selector | boolean, number, string, Date, object, Array, null | selector to match records in table | required
-options | object | query options | optional
-callback | function | a callback function | optional
-
-###### Available query options
-
-Name | Type | Description
-:--- | :--- | :---
-order | string, object, Array | an order expression to sort returned records
-limit | string, number | max number of records to return from table - must be a positive integer, i.e. limit > 0
-offset | string, number | number of records to skip from table - must be a non-negative integer, i.e. offset >= 0
+* `selector` _(boolean, number, string, Date, object, Array, null)_ selector to match records in table
+* `options` _(object)_ optional query options
+  * `order` _(string, object, Array)_ order expression to sort returned records
+  * `limit` _(string, number)_ max number of records to return from table - must be a positive integer, i.e. limit > 0
+  * `offset` _(string, number)_ number of records to skip from table - must be a non-negative integer, i.e. offset >= 0
+* `callback` _(function)_ optional callback function
 
 ##### Example
 
@@ -90,18 +83,11 @@ Counts the designated records in table. Returns a promise resolving to the count
 
 ##### Parameters
 
-Name | Type | Description | Notes
-:--- | :--- | :--- | :---
-selector | boolean, number, string, Date, object, Array, null | selector to match records in table | required
-options | object | query options | optional
-callback | function | a callback function | optional
-
-###### Available query options
-
-Name | Type | Description
-:--- | :--- | :---
-limit | string, number | max number of records to return from table - must be a positive integer, i.e. limit > 0
-offset | string, number | number of records to skip from table - must be a non-negative integer, i.e. offset >= 0
+* `selector` _(boolean, number, string, Date, object, Array, null)_ selector to match records in table
+* `options` _(object)_ optional query options
+  * `limit` _(string, number)_ max number of records to return from table - must be a positive integer, i.e. limit > 0
+  * `offset` _(string, number)_ number of records to skip from table - must be a non-negative integer, i.e. offset >= 0
+* `callback` _(function)_ optional callback function
 
 ##### Example
 
@@ -121,18 +107,11 @@ Deletes the designated records from table. Returns a promise.
 
 ##### Parameters
 
-Name | Type | Description | Notes
-:--- | :--- | :--- | :---
-selector | boolean, number, string, Date, object, Array, null | selector to match records in table | required
-options | object | query options | optional
-callback | function | a callback function | optional
-
-###### Available query options
-
-Name | Type | Description
-:--- | :--- | :---
-order | string, object, Array | an order expression to sort returned records
-limit | string, number | max number of records to return from table - must be a positive integer, i.e. limit > 0
+* `selector` _(boolean, number, string, Date, object, Array, null)_ selector to match records in table
+* `options` _(object)_ optional query options
+  * `order` _(string, object, Array)_ order expression to sort returned records
+  * `limit` _(string, number)_ max number of records to return from table - must be a positive integer, i.e. limit > 0
+* `callback` _(function)_ optional callback function
 
 ##### Example
 
@@ -152,10 +131,8 @@ Creates the specified record(s) in table. Returns a promise with the primary key
 
 ##### Parameters
 
-Name | Type | Description| Notes
-:--- | :--- | :--- | :---
-records | object, Array | the records to create | required
-callback | function | a callback function | optional
+* `records` _(object, Array<object>)_ records to create in table
+* `callback` _(function)_ optional callback function
 
 ##### Example
 
@@ -183,10 +160,8 @@ Creates or updates (if already exists) the specified record(s) in table. Returns
 
 ##### Parameters
 
-Name | Type | Description | Notes
-:--- | :--- | :--- | :---
-records | object, Array | the records to create/update | required
-callback | function | a callback function | optional
+* `records` _(object, Array<object>)_ records to create/update in table
+* `callback` _(function)_ optional callback function
 
 ##### Example
 
@@ -216,9 +191,7 @@ Indicates whether the specified column exists in table.
 
 ##### Parameters
 
-Name | Type | Description | Notes
-:--- | :--- | :--- | :---
-column | string | the name of the column | required
+* `column` _(string)_ the name of the column
 
 ##### Example
 
@@ -238,9 +211,7 @@ Indicates whether the specified column(s) represent a primary key in table.
 
 ##### Parameters
 
-Name | Type | Description | Notes
-:--- | :--- | :--- | :---
-columns | ...string | the name(s) of column(s) | required
+* `columns` _(...string)_ the name(s) of the column(s)
 
 ##### Example
 
@@ -261,9 +232,7 @@ Indicates whether the specified column(s) represent a unique key in table.
 
 ##### Parameters
 
-Name | Type | Description | Notes
-:--- | :--- | :--- | :---
-columns | ...string | the name(s) of column(s) | required
+* `columns` _(...string)_ the name(s) of the column(s)
 
 ##### Example
 
@@ -284,9 +253,7 @@ Indicates whether the specified column(s) represent a index key in table.
 
 ##### Parameters
 
-Name | Type | Description | Notes
-:--- | :--- | :--- | :---
-columns | ...string | the name(s) of column(s) | required
+* `columns` _(...string)_ the name(s) of the column(s)
 
 ##### Example
 
