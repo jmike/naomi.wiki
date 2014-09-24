@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Database**
 
-A detailed description of the Database class, part of the Naomi relational database client.
+A detailed description of the Database class, part of Naomi relational database client.
 
 ## Table of Contents
 
@@ -74,12 +74,10 @@ Runs the given parameterised SQL query and returns a promise resolving to the qu
 
 ##### Parameters
 
-Name | Type | Description| Notes
-:--- | :--- | :--- | :---
-sql | string | a parameterized SQL statement | required
-params | Array | array of parameter values | optional
-options | object | query options | optional
-callback | function | callback function | optional
+* `sql` _(string)_ a parameterised SQL statement
+* `params` _(Array<*>)_ optional array of parameter values
+* `options` _(object)_ optional query options
+* `callback` _(function)_ optional callback function
 
 ##### Example
 
@@ -96,7 +94,8 @@ db.query(sql, params)
         // do something with record
       });
     }
-  }).catch(function (err) {
+  })
+  .catch(function (err) {
     console.error(err);
   });
 ```
