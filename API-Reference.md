@@ -6,3 +6,4 @@
 * [Database](Database)
 * [Table](Table)
 * [Transaction](Transaction)
+* [Selector syntax](Selector-syntax)
