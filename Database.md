@@ -106,9 +106,7 @@ Returns a promise resolving to a new Transaction.
 
 ##### Parameters
 
-Name | Type | Description| Notes
-:--- | :--- | :--- | :---
-callback | function | callback function | optional
+* `callback` _(function)_ optional callback function
 
 ##### Example
 
@@ -127,9 +125,7 @@ Indicates whether the designated table exists in database.
 
 ##### Parameters
 
-Name | Type | Description| Notes
-:--- | :--- | :--- | :---
-tableName | string | the name of the table | required
+* `tableName` _(string)_ the name of the table
 
 ##### Example
 
@@ -149,9 +145,7 @@ Returns the designated table's metadata.
 
 ##### Parameters
 
-Name | Type | Description| Notes
-:--- | :--- | :--- | :---
-tableName | string | the name of the table | required
+* `tableName` _(string)_ the name of the table
 
 ##### Example
 
@@ -169,10 +163,8 @@ Returns a new [Table](https://github.com/jmike/naomi/wiki/Table), extended with 
 
 ##### Parameters
 
-Name | Type | Description| Notes
-:--- | :--- | :--- | :---
-tableName | string | the name of the table | required
-customProperties | object | custom properties and methods | optional
+* `tableName` _(string)_ the name of the table
+* `customProperties` _(object)_ optional custom properties and methods
 
 ##### Example
 
