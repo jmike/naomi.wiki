@@ -50,3 +50,36 @@ db.beginTransaction()
     console.error(err);
   });
 ```
+
+### <a name="commit" href="#wiki-commit">#</a>commit([callback]) -> promise
+
+Commits the transaction.
+
+##### Parameters
+
+* `sql` _(string)_ a parameterised SQL statement
+* `params` _(Array<*>)_ optional array of parameter values
+* `options` _(object)_ optional query options
+* `callback` _(function)_ optional callback function
+
+##### Example
+
+```javascript
+db.beginTransaction()
+  .then(function (transaction) {
+    var sql = 'UPDATE `employees` SET `age` = `age` + 1 WHERE id = ?',
+      params = [1];
+
+    transaction.query(sql, params)
+      .then(function () {
+        transaction.commit();
+      });
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
+```
+
+##### Notes
+
+* The transaction instance will become effectively useless after calling this method.
