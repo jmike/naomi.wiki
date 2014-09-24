@@ -17,6 +17,8 @@ They were never meant to replace the expressiveness of a _WHERE clause_. They do
 
 Selectors are used in [Table#get()](Table#get), [Table#count()](Table#count) and [Table#del()](Table#del) methods.
 
+##### Example
+
 ```javascript
 employees.get({age: 30})
   .then(function (records) {
@@ -25,6 +27,34 @@ employees.get({age: 30})
   .catch(function (err) {
     console.error(err);
   });
+```
+
+This will result to the following SQL, run under the hood:
+
+```sql
+SELECT * FROM `employees` WHERE `age` = 30;
+```
+
+## Plain value selectors
+
+Tables with simple primary keys (i.e. primary keys composed by a single column) may accept plain value selectors. Naomi will automatically identify the column name of the primary key.
+
+##### Example
+
+```javascript
+employees.get(1)
+  .then(function (records) {
+    // do something with records
+  })
+  .catch(function (err) {
+    console.error(err);
+  });
+```
+
+This will result to the following SQL, run under the hood:
+
+```sql
+SELECT * FROM `employees` WHERE `id` = 1;
 ```
 
 ## Allowed operators
