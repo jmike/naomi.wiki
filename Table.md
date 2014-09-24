@@ -109,8 +109,8 @@ Deletes the designated records from table. Returns a promise.
 
 * `selector` _(boolean, number, string, Date, object, Array, null)_ selector to match records in table
 * `options` _(object)_ optional query options
-  * `order` _(string, object, Array)_ order expression to sort returned records
-  * `limit` _(string, number)_ max number of records to return from table - must be a positive integer, i.e. limit > 0
+  * `order` _(string, object, Array)_ order expression to sort records for deletion
+  * `limit` _(string, number)_ max number of records to delete from table - must be a positive integer, i.e. limit > 0
 * `callback` _(function)_ optional callback function
 
 ##### Example
