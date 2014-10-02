@@ -22,6 +22,8 @@ db.query('SELECT 1;')
   });
 ```
 
+Choose the coding style that suits you best.
+
 #### How do I connect to MySQL on Amazon RDS using SSL?
 
 ```javascript
