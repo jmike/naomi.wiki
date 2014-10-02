@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Transaction**
 
-A detailed description of the Transaction class, part of Naomi relational db client.
+A detailed description of the Transaction class, part of Naomi ORM.
 
 ## Table of Contents
 
