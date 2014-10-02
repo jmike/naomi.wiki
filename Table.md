@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Table**
 
-A detailed description of the Table class.
+A detailed description of the Table class, part of Naomi ORM.
 
 ## Table of Contents
 
