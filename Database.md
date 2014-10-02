@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Database**
 
-A detailed description of the Database class, part of Naomi relational database client.
+A detailed description of the Database class, part of Naomi ORM.
 
 ## Table of Contents
 
