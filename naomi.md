@@ -38,9 +38,7 @@ port | string | port number of the database server | default: `3306` (mysql), `5
 user | string | user to access the database | default: `root`
 password | string | the password of the user | 
 database | string | the name of the database | 
-poolSize | number | number of unique connections to maintain in the pool | default: `10`
-poolIdleTimeout | number | max milliseconds a connection can go unused before it is removed from the pool and destroyed | default: `30000`
-reapIntervalMillis | number | frequency to check for idle clients within the client pool | default: `1000`
+connectionLimit | number | number of unique connections to maintain in the pool | default: `10`
 
 ##### Example
 
