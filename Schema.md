@@ -1,5 +1,3 @@
-# Schema
-
 A detailed description of the Schema API.
 
 ## Table of Contents
