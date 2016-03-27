@@ -9,6 +9,10 @@ A detailed description of the Schema API.
   * [extend(spec)](#extend)
   * [index(payload, options)](#index)
   * [hasKey(key)](#hasKey)
+  * [getKeys()](#getKeys)
+  * [getPrimaryKey()](#getPrimaryKey)
+  * [getUniqueKey(name)](#getUniqueKey)
+  * [getIndexKey(name)](#getIndexKey)
 
 ## Constructor
 
@@ -111,3 +115,71 @@ if (schema.hasKey('firstname')) {
   console.log('firstname exists in schema');
 }
 ```
+
+### <a name="getKeys" href="getKeys">#</a>getKeys() -> Array<string>
+
+Returns an array of keys specified in this schema.
+
+##### Example
+
+```javascript
+schema.getKeys().forEach((key) => {
+  // do something with key
+});
+```
+
+### <a name="getPrimaryKey" href="getPrimaryKey">#</a>getPrimaryKey() -> Array<string>
+
+Returns an array of keys that compose the primary key index of this schema.
+
+##### Example
+
+```javascript
+schema.getPrimaryKey().forEach((key) => {
+  // do something with key
+});
+```
+
+##### Note
+
+Schema can only have 1 primary key index though it may be compound, i.e. composed of 1+ keys.
+
+### <a name="getUniqueKey" href="getUniqueKey">#</a>getUniqueKey(name) -> Array<string>
+
+Returns an array of keys that compose the designated unique key index of this schema.
+
+##### Parameters
+
+* `name` _(string)_ the name of the unique key index
+
+##### Example
+
+```javascript
+schema.getUniqueKey('uidx_name').forEach((key) => {
+  // do something with key
+});
+```
+
+##### Note
+
+Schema can only have multiple unique key indices, hence the need to specify the index name.
+
+### <a name="getIndexKey" href="getIndexKey">#</a>getIndexKey(name) -> Array<string>
+
+Returns an array of keys that compose the designated _plain_ index of this schema.
+
+##### Parameters
+
+* `name` _(string)_ the name of the plain index
+
+##### Example
+
+```javascript
+schema.getIndexKey('idx_age').forEach((key) => {
+  // do something with key
+});
+```
+
+##### Note
+
+Schema can only have multiple _plain_ indices, hence the need to specify the index name.
