@@ -8,6 +8,7 @@ A detailed description of the Schema API.
 * [Methods](#methods)
   * [extend(spec)](#extend)
   * [index(payload, options)](#index)
+  * [hasKey(key)](#hasKey)
 
 ## Constructor
 
@@ -89,4 +90,24 @@ schema.index({
   name: 'idx_age',
   type: 'index'
 });
+```
+
+### <a name="hasKey" href="hasKey">#</a>hasKey(key) -> boolean
+
+Indicates whether the specified key exists in schema.
+
+##### Parameters
+
+* `key` _(string)_ the name of the key
+
+##### Returns
+
+Returns true if key exists, false if not.
+
+##### Example
+
+```javascript
+if (schema.hasKey('firstname')) {
+  console.log('firstname exists in schema');
+}
 ```
