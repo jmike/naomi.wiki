@@ -116,7 +116,7 @@ if (schema.hasKey('firstname')) {
 }
 ```
 
-### <a name="getKeys" href="getKeys">#</a>getKeys() -> Array<string>
+### <a name="getKeys" href="getKeys">#</a>getKeys() -> Array\<string\>
 
 Returns an array of keys specified in this schema.
 
@@ -128,7 +128,7 @@ schema.getKeys().forEach((key) => {
 });
 ```
 
-### <a name="getPrimaryKey" href="getPrimaryKey">#</a>getPrimaryKey() -> Array<string>
+### <a name="getPrimaryKey" href="getPrimaryKey">#</a>getPrimaryKey() -> Array\<string\>
 
 Returns an array of keys that compose the primary key index of this schema.
 
@@ -144,7 +144,7 @@ schema.getPrimaryKey().forEach((key) => {
 
 Schema can only have 1 primary key index though it may be compound, i.e. composed of 1+ keys.
 
-### <a name="getUniqueKey" href="getUniqueKey">#</a>getUniqueKey(name) -> Array<string>
+### <a name="getUniqueKey" href="getUniqueKey">#</a>getUniqueKey(name) -> Array\<string\>
 
 Returns an array of keys that compose the designated unique key index of this schema.
 
@@ -164,7 +164,7 @@ schema.getUniqueKey('uidx_name').forEach((key) => {
 
 Schema can only have multiple unique key indices, hence the need to specify the index name.
 
-### <a name="getIndexKey" href="getIndexKey">#</a>getIndexKey(name) -> Array<string>
+### <a name="getIndexKey" href="getIndexKey">#</a>getIndexKey(name) -> Array\<string\>
 
 Returns an array of keys that compose the designated _plain_ index of this schema.
 
