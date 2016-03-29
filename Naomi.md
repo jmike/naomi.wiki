@@ -31,7 +31,7 @@ naomi.register(mysql);
 
 ## Methods
 
-### <a name="create" href="create">#</a>[create(engineId, [connectionProperties])] -> [[Database]]
+### <a name="create" href="create">#</a>create(engineId, [connectionProperties]) -> [[Database]]
 
 Creates and returns a new [[Database]] instance of the designated engine.
 
