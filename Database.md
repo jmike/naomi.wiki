@@ -5,8 +5,26 @@ A detailed description of the Database API.
 * [Constructor](#constructor)
 * [Methods](#methods)
   * [connect([callback])](#connect)
-  * [disconnect([callback])](#connect)
+  * [disconnect([callback])](#disconnect)
   * [collection(name, [schema])](#collection)
+
+## Constructor
+
+Creates a new Database.
+
+##### Arguments
+
+1. `connectionProperties` _(Object)_ connection properties.
+
+##### Example
+
+```javascript
+var naomi = require('naomi');
+
+var db = naomi.create({
+  // connection properties go here
+});
+```
 
 ## Methods
 
