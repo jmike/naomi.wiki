@@ -65,7 +65,7 @@ Creates and returns a new [[Database]] instance of the designated engine.
 ##### Arguments
 
 1. `engineId` _(string)_ database engine identifier, e.g. "mysql", "postgres".
-2. `connectionProperties` _(Object)_ connection properties (optional).
+2. `connectionProperties` _(Object)_ connection properties specific to the database engine (optional).
 
 ##### Returns
 
