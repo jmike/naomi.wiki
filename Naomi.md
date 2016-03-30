@@ -22,7 +22,7 @@ var mysql = require('naomi-mysql');
 naomi.register('set-engine-id-here', mysql);
 ```
 
-Database engines currently available:
+##### List of database engines currently available
 
 1. [naomi-mysql](https://github.com/jmike/naomi-mysql)
 
@@ -53,6 +53,10 @@ var mysql = require('naomi-mysql');
 // register mysql database class under "foobar"
 naomi.register('mysql', mysql);
 ```
+
+##### Note
+
+The engine id is merely a string; you can call it whatever you want, e.g. "foobar" or "quux". It makes more sense, however, to name it according to the underlying database engine, e.g. "mysql" for MySQL.
 
 ### <a name="create" href="create">#</a>create(engineId, [connectionProperties]) -> [[Database]]
 
