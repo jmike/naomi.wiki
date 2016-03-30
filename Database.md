@@ -33,7 +33,7 @@ var db = naomi.create({
   * `host` _(string)_ the hostname or IP address of the database server (optional; defaults to "localhost").
   * `port` _(integer)_ the port number of the database server (optional; defaults to 3306).
   * `user` _(string)_ user name to access the database (optional; defaults to "root").
-  * `password` _(string)_ password to access the database (optional; defaults to empty string "").
+  * `password` _(string)_ password to access the database (optional; defaults to empty string).
   * `connectionLimit` _(integer)_ maximum number of connections to maintain in the internal connection pool (optional; defaults to 10).
 
 ## Methods
